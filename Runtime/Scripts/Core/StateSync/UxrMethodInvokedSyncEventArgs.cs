@@ -88,7 +88,8 @@ namespace UltimateXR.Core.StateSync
             }
             catch (Exception)
             {
-                if (UxrGlobalSettings.Instance.LogLevelCore >= UxrLogLevel.Errors && serializer.IsReading && isMethodKnown)
+                // Keep isMethodKnown first: in another order, the WebGL compiler in Unity 6000.6 crashes on this method.
+                if (isMethodKnown && serializer.IsReading && UxrGlobalSettings.Instance.LogLevelCore >= UxrLogLevel.Errors)
                 {
                     Debug.LogError($"{UxrConstants.CoreModule} Error deserializing invoked method {_methodName}(). Exception below.");
                 }
